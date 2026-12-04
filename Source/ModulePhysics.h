@@ -7,7 +7,6 @@
 
 #include <vector>
 
-// TOP VIEW game: there is no gravity pulling bodies on the screen (the world gravity is zero).
 // GRAVITY_Z is the gravity that pushes the bodies against the floor: it gives the normal force N = m * g
 // used by the friction (Lesson 5).
 #define GRAVITY_X 0.0f
@@ -18,7 +17,7 @@
 #define PIXELS_PER_METER 50.0f // if touched change METER_PER_PIXEL too
 #define METER_PER_PIXEL 0.02f  // this is 1 / PIXELS_PER_METER !
 
-#define METERS_TO_PIXELS(m) ((int) floor(PIXELS_PER_METER * (m)))
+#define METERS_TO_PIXELS(m) ((int) floor(PIXELS_PER_METER * (m))) // Floor es redondeamiento hacia el numero más bajo
 #define PIXEL_TO_METERS(p)  ((float) METER_PER_PIXEL * (p))
 
 // Fixed time step. The forces are applied before EVERY step (see Module::OnPhysicsStep) so the simulation
