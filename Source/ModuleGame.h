@@ -25,6 +25,8 @@ public:
 	// Called by ModulePhysics before every step of the world
 	void OnPhysicsStep() override;
 
+	Texture2D MidnightMotor; //---The one and only!
+
 private:
 	void BuildWorld();
 	void DestroyAllEntities();

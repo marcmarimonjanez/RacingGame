@@ -136,6 +136,7 @@ void Car::ApplyForces(ModulePhysics* physics, const Track& track)
 	float forward_speed = b2Dot(velocity, heading) * 1;
 	float side_speed = b2Dot(velocity, right);
 	float speed;
+	
 	// --NITRO!--------------------- (???)
 	if (input.handbrake)
 	{
@@ -219,15 +220,17 @@ void Car::ApplyForces(ModulePhysics* physics, const Track& track)
 
 }
 
-void Car::Draw() const
+void Car::Draw() const //----Not used anymore
 {
 	// Placeholder graphics: a flat rectangle with a "windshield" at the front
 	Vector2 p = GetPosition();
 	float angle = GetAngle();
 
+	
+	//Drawing the Placeholder --- Replacing it with a sick design 
 	Rectangle body_rect = { p.x, p.y, (float)(CAR_HALF_LENGTH * 2), (float)(CAR_HALF_WIDTH * 2) };
 	DrawRectanglePro(body_rect, Vector2{ (float)CAR_HALF_LENGTH, (float)CAR_HALF_WIDTH }, angle * RAD2DEG, sliding ? ORANGE : VIOLET);
-
+	
 	Rectangle front_rect = { p.x + cosf(angle) * 14.0f, p.y + sinf(angle) * 14.0f, 10.0f, (float)(CAR_HALF_WIDTH * 2 - 6) };
 	DrawRectanglePro(front_rect, Vector2{ 5.0f, (float)(CAR_HALF_WIDTH - 3) }, angle * RAD2DEG, DARKGRAY);
 }

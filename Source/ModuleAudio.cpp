@@ -26,6 +26,9 @@ bool ModuleAudio::Init()
     LOG("Loading raylib audio system");
 
     InitAudioDevice();
+	
+	// ------Adding sick tunes :]
+	/*PlayMusic("Assets/Audio/Smashing-Windshields.wav");*/
 
 	return ret;
 }

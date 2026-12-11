@@ -4,6 +4,7 @@
 #include "ModuleGame.h"
 #include "ModulePhysics.h"
 #include "ModuleWindow.h"
+#include "ModuleAudio.h"
 #include "Entities.h"
 
 #include <math.h>
@@ -28,6 +29,9 @@ bool ModuleGame::Start()
 
 	// The physics calls OnPhysicsStep before every step of the world
 	App->physics->SetStepListener(this);
+
+	App->audio->PlayMusic("Assets/Audio/Smashing-Windshields.wav"); //---Adding sick tunes, but on Module Game for Order 
+	MidnightMotor = LoadTexture("Assets/Textures/Midnight-Motor.png");
 
 
 	BuildWorld();
@@ -154,7 +158,15 @@ update_status ModuleGame::PostUpdate()
 	for (const Barrel* barrel : barrels)
 		barrel->Draw();
 
-	car->Draw();
+	//---Rendering the main car [Midnight Motor]
+	Vector2 Player_Position = car->GetPosition();
+	float angle = car->GetAngle();
+
+	Rectangle Player_Body = { Player_Position.x, Player_Position.y, (float)(CAR_HALF_LENGTH * 2), (float)(CAR_HALF_WIDTH * 2) };
+	App->renderer->Draw(MidnightMotor, Player_Position.x, Player_Position.y, NULL, angle * RAD2DEG);
+
+
+	/*car->Draw();*/
 
 	// Debug shapes on top of everything (F1)
 	App->physics->DrawDebug();
