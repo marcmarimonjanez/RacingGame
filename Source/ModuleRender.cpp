@@ -77,7 +77,7 @@ bool ModuleRender::Draw(Texture2D texture, int x, int y, const Rectangle* sectio
 	rect.width *= scale;
 	rect.height *= scale;
 
-    DrawTextureRec(texture, rect, position, WHITE);
+    DrawTexturePro(texture, , rect, position, angle, WHITE);
 
 	return ret;
 }
