@@ -42,12 +42,15 @@ private:
 
 	int EngineID;
 	int OverchargeID;
+	int HandbrakeID;
 
 	float Engine_Start = 0.5f;
 	float Engine_Max = 1.0f;
 	float count = 0.1f;
+	bool Frame = false;
 
 	Timer Rev; //---This will allow us to make a better noise for the Midnight Motor
+	Timer Burn;
 
 private:
 	Track track;

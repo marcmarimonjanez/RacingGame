@@ -35,6 +35,7 @@ bool ModuleGame::Start()
 	Nitro = LoadTexture("Assets/Textures/Nitro.png");
 	EngineID = App->audio->LoadFx("Assets/Audio/Fx/Engine.wav");
 	OverchargeID = App->audio->LoadFx("Assets/Audio/Fx/Overcharged.wav");
+	HandbrakeID = App->audio->LoadFx("Assets/Audio/Fx/Handbrake.wav");
 	
 
 
@@ -180,6 +181,10 @@ void ModuleGame::UpdatePlayerInput()
 	{
 		App->audio->PlayLoopFx(OverchargeID, 1.0f, 1.0f);
 	}
+	if (input.handbrake)
+	{
+		App->audio->PlayLoopFx(HandbrakeID, 1.0f, 2.0f);
+	}
 }
 
 // Draw (placeholder graphics: flat colors) -----------------------------------------------------
@@ -212,9 +217,22 @@ update_status ModuleGame::PostUpdate()
 
 		//-----[Estas formulas calculan la dirección despues de la rotación, así el Nitro estará colocado justo detrás del coche en cada angulo]
 		float nitro_x = Player_Position.x + (offset_x * cos - 0 * sin);
-		float nitro_y = Player_Position.y + (offset_x * sin + 0 * cos);
+		float nitro_y = Player_Position.y + (offset_x * sin + 0.1 * cos);
+		if (Burn.ReadSec() >= 0.3)
+		{
+			Frame = !Frame;
+			Burn.Start();
+		}
 
-		App->renderer->Draw(Nitro, nitro_x, nitro_y, NULL, source_nitro1, angle_car * RAD2DEG, 9, 4.5f);
+		switch (Frame)
+		{
+		case true:
+			App->renderer->Draw(Nitro, nitro_x, nitro_y, NULL, source_nitro1, angle_car * RAD2DEG, 9, 4.5f);
+			break;
+		case false:
+			App->renderer->Draw(Nitro, nitro_x, nitro_y, NULL, source_nitro2, angle_car * RAD2DEG, 9, 4.5f);
+			break;
+		}
 	}
 
 
