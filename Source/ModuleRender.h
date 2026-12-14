@@ -17,7 +17,7 @@ public:
 	bool CleanUp();
 
     void SetBackgroundColor(Color color);
-	bool Draw(Texture2D texture, int x, int y, const Rectangle* section = NULL, double angle = 0, int pivot_x = 0, int pivot_y = 0) const;
+	bool Draw(Texture2D texture, int x, int y, const Rectangle* section = NULL, const Rectangle source = { 0,0,0,0 } , double angle = 0, int pivot_x = 0, int pivot_y = 0) const;
     bool DrawText(const char* text, int x, int y, Font font, int spacing, Color tint) const;
 
 public:

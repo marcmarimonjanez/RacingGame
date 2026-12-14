@@ -32,6 +32,10 @@ bool ModuleGame::Start()
 
 	App->audio->PlayMusic("Assets/Audio/Smashing-Windshields.wav"); //---Adding sick tunes, but on Module Game for Order 
 	MidnightMotor = LoadTexture("Assets/Textures/Midnight-Motor.png");
+	Nitro = LoadTexture("Assets/Textures/Nitro.png");
+	EngineID = App->audio->LoadFx("Assets/Audio/Fx/Engine.wav");
+	OverchargeID = App->audio->LoadFx("Assets/Audio/Fx/Overcharged.wav");
+	
 
 
 	BuildWorld();
@@ -46,6 +50,9 @@ bool ModuleGame::CleanUp()
 
 	App->physics->SetStepListener(NULL);
 	DestroyAllEntities();
+
+	UnloadTexture(MidnightMotor);
+	UnloadTexture(Nitro);
 
 	return true;
 }
@@ -147,6 +154,32 @@ void ModuleGame::UpdatePlayerInput()
 	input.Nitro = IsKeyDown(KEY_LEFT_SHIFT);
 
 	car->input = input;
+
+	//---These lines make the car rev up the engine [Sound-wise], I think it turned out pretty sweet :]
+	if (input.throttle && !input.brake && !input.Nitro)
+	{
+		if(Engine_Start+count <= Engine_Max)
+		{
+			if (Rev.ReadSec() >= 0.3)
+			{
+				count += 0.1f;
+				Rev.Start();
+			}
+		}
+		App->audio->PlayLoopFx(EngineID, 1.0f, Engine_Start + count); //ID, Volume, Pitch -- [The pitch might be useful for better car noises...]
+	}
+	else
+	{
+		count = 0.1f;
+	}
+	if (input.brake)
+	{
+		App->audio->PlayLoopFx(EngineID, 1.0f, Engine_Start);
+	}
+	if (input.Nitro)
+	{
+		App->audio->PlayLoopFx(OverchargeID, 1.0f, 1.0f);
+	}
 }
 
 // Draw (placeholder graphics: flat colors) -----------------------------------------------------
@@ -160,10 +193,29 @@ update_status ModuleGame::PostUpdate()
 
 	//---Rendering the main car [Midnight Motor]
 	Vector2 Player_Position = car->GetPosition();
-	float angle = car->GetAngle();
+	float angle_car = car->GetAngle();
+	Rectangle source_car = { 0.0f, 0.0f, 56.0f, 29.0f };
 
 	Rectangle Player_Body = { Player_Position.x, Player_Position.y, (float)(CAR_HALF_LENGTH * 2), (float)(CAR_HALF_WIDTH * 2) };
-	App->renderer->Draw(MidnightMotor, Player_Position.x, Player_Position.y, NULL, angle * RAD2DEG);
+	//-----[28 y 14 son las mesuras divididas entre 2 de Source, es para centrar los pivotes / Source es el tamaño del Sprite] :)
+	App->renderer->Draw(MidnightMotor, Player_Position.x, Player_Position.y, NULL, source_car, angle_car * RAD2DEG, 28, 14);
+
+	if (IsKeyDown(KEY_LEFT_SHIFT))
+	{
+		Rectangle source_nitro1 = { 0.0f, 0.0f, 18.0f, 9.0f };
+		Rectangle source_nitro2 = { 18.0f, 0.0f, 18.0f, 9.0f };
+
+		float offset_x = -40.0f;
+
+		float cos = cosf(angle_car); //<--- [Funciones que obtienen los cosinos y sinus, vienen con la dependéncia de corecrt_math]
+		float sin = sinf(angle_car);
+
+		//-----[Estas formulas calculan la dirección despues de la rotación, así el Nitro estará colocado justo detrás del coche en cada angulo]
+		float nitro_x = Player_Position.x + (offset_x * cos - 0 * sin);
+		float nitro_y = Player_Position.y + (offset_x * sin + 0 * cos);
+
+		App->renderer->Draw(Nitro, nitro_x, nitro_y, NULL, source_nitro1, angle_car * RAD2DEG, 9, 4.5f);
+	}
 
 
 	/*car->Draw();*/

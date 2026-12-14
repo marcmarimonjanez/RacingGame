@@ -61,23 +61,41 @@ void ModuleRender::SetBackgroundColor(Color color)
 }
 
 // Draw to screen
-bool ModuleRender::Draw(Texture2D texture, int x, int y, const Rectangle* section, double angle, int pivot_x, int pivot_y) const
+bool ModuleRender::Draw(Texture2D texture, int x, int y, const Rectangle* section, const Rectangle source, double angle, int pivot_x, int pivot_y) const
 {
 	bool ret = true;
 
 	float scale = 1.0f;
-    Vector2 position = { (float)x, (float)y };
-    Rectangle rect = { 0.f, 0.f, (float)texture.width, (float)texture.height };
+    Vector2 origin = { (float)x, (float)y };
+    //Rectangle rect = { 0.f, 0.f, (float)texture.width, (float)texture.height };
 
-    if (section != NULL) rect = *section;
+    Rectangle src;
+    if (section != NULL)
+    {
+        src = *section;
+    }
+    else
+    {
+        src = source;
+    }
+    
+    Rectangle dest =
+    {
+        (float)x * scale + camera.x,
+        (float)y * scale + camera.y,
+        fabsf(src.width)* scale,
+        fabsf(src.height)* scale
+    };
 
-    position.x = (float)(x-pivot_x) * scale + camera.x;
-    position.y = (float)(y-pivot_y) * scale + camera.y;
+    origin.x = (float)(pivot_x) * scale;
+    origin.y = (float)(pivot_y) * scale;
 
-	rect.width *= scale;
-	rect.height *= scale;
+	//rect.width *= scale;
+	//rect.height *= scale;
 
-    DrawTexturePro(texture, , rect, position, angle, WHITE);
+    //DrawTexture(texture, position.x, position.y, WHITE);
+    DrawTexturePro(texture, source, dest, origin, angle, WHITE);
+
 
 	return ret;
 }

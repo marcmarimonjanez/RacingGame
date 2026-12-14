@@ -3,6 +3,7 @@
 #include "Globals.h"
 #include "Module.h"
 #include "Track.h"
+#include "Timer.h"
 
 #include "raylib.h"
 #include <vector>
@@ -26,6 +27,8 @@ public:
 	void OnPhysicsStep() override;
 
 	Texture2D MidnightMotor; //---The one and only!
+	Texture2D Nitro; //---Experimental
+
 
 private:
 	void BuildWorld();
@@ -36,6 +39,15 @@ private:
 	void UpdatePlayerInput();
 
 	void DrawTrack() const;
+
+	int EngineID;
+	int OverchargeID;
+
+	float Engine_Start = 0.5f;
+	float Engine_Max = 1.0f;
+	float count = 0.1f;
+
+	Timer Rev; //---This will allow us to make a better noise for the Midnight Motor
 
 private:
 	Track track;
