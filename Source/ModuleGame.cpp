@@ -9,7 +9,7 @@
 
 #include <math.h>
 
-static float Clamp(float value, float min, float max)
+static float Clamp(float value, float min, float max) //<---Esta funcion fuerza valores a mantenerse en un rango específico, entre min y max
 {
 	return (value < min) ? min : (value > max) ? max : value;
 }
