@@ -41,4 +41,4 @@ enum update_status
 #define DEFAULT_FPS			60
 #define MIN_FPS				15
 #define MAX_FPS				240
-#define TITLE "Racing Game - Phase 1"
+#define TITLE "The Midnight Motorist"

@@ -13,10 +13,8 @@ static float Clamp(float value, float min, float max)
 
 // Wall -----------------------------------------------------------------------------------------
 
-Wall::Wall(ModulePhysics* physics, const int* points, int size)
-	: PhysicEntity(physics->CreateChain(points, size, PT_WALL, MAT_WALL))
-{
-}
+Wall::Wall(ModulePhysics* physics, const int* points, int size) : PhysicEntity(physics->CreateChain(points, size, PT_WALL, MAT_WALL))
+{}
 
 // Barrel ---------------------------------------------------------------------------------------
 
@@ -52,13 +50,16 @@ void Barrel::ApplyForces(ModulePhysics* physics, const Track& track)
 
 void Barrel::Draw() const
 {
-	// Placeholder graphics: a flat circle and a line to see the rotation
 	int x, y;
 	body->GetPosition(x, y);
 
 	float angle = body->GetRotation();
-	DrawCircle(x, y, (float)radius, ORANGE);
-	DrawLine(x, y, x + (int)(cosf(angle) * radius), y + (int)(sinf(angle) * radius), BLACK);
+	DrawCircle(x + 2, y + 2, (float)radius, Color{ 0, 0, 0, 90 }); // shadow
+	DrawCircle(x, y, (float)radius, Color{ 57, 54, 70, 255 });
+	DrawCircle(x, y, radius - 2.0f, Color{ 57, 54, 70, 255 });
+	DrawCircleLines(x, y, radius * 0.65f, Color{ 31, 27, 51, 255 });
+	DrawCircle(x, y, radius * 0.25f, Color{ 31, 27, 51, 255 });
+	DrawLineEx(Vector2{ (float)x, (float)y }, Vector2{ x + cosf(angle) * (radius - 2.0f), y + sinf(angle) * (radius - 2.0f) }, 2.0f, Color{ 40, 30, 22, 255 });
 }
 
 // Car ------------------------------------------------------------------------------------------

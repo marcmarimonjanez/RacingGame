@@ -71,3 +71,6 @@ ipch/
 *.db
 *.opendb
 packages/
+
+# Records of the race (saved by the game)
+best_times.txt

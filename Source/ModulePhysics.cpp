@@ -79,7 +79,9 @@ update_status ModulePhysics::PostUpdate()
 		return UPDATE_CONTINUE;
 	}
 
-	b2Vec2 mouse_position(PIXEL_TO_METERS(GetMouseX()), PIXEL_TO_METERS(GetMouseY()));
+	// The camera follows the car: the mouse is converted from the screen to the world
+	Vector2 mouse_world = GetScreenToWorld2D(GetMousePosition(), App->renderer->world_camera);
+	b2Vec2 mouse_position(PIXEL_TO_METERS(mouse_world.x), PIXEL_TO_METERS(mouse_world.y));
 	b2Body* body_clicked = NULL;
 
 	// Click on a dynamic body: create a mouse joint

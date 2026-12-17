@@ -111,7 +111,7 @@ SurfaceType Track::GetSurfaceType(float x, float y, int nearest) const
 	// Phase 2: patches of sand and ice (TRACK_SURFACES)
 
 	// Road (curbs included) or grass
-	if (DistanceToCenter(x, y, nearest) <= TRACK_ROAD_HALF_WIDTH + 9.0f)
+	if (DistanceToCenter(x, y, nearest) <= TRACK_ROAD_HALF_WIDTH + TRACK_CURB_WIDTH)
 		return SURF_ASPHALT;
 
 	return SURF_GRASS;

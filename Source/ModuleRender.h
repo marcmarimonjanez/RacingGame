@@ -24,4 +24,5 @@ public:
 
 	Color background;
     Rectangle camera;
+    Camera2D world_camera = { { 0.0f, 0.0f }, { 0.0f, 0.0f }, 0.0f, 1.0f }; // set by ModuleGame (follows the car)
 };
