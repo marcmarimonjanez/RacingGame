@@ -39,6 +39,10 @@ The HUD (lap, times and records) is the brass panel in the top left corner.
 
 Open `PhysicsGame.sln` with Visual Studio 2022 and build the **Release** configuration.
 
+## Github Repository
+
+https://github.com/marcmarimonjanez/RacingGame
+
 ## License
 
 MIT, see `LICENSE`.
